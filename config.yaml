@@ -1,0 +1,48 @@
+# DepGuard AI Configuration
+
+llm:
+  # Options: ollama | lmstudio | llamacpp | claude
+  provider: ollama
+
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama3.2"          # or llama3, codellama, deepseek-coder
+    timeout: 120
+
+  lmstudio:
+    base_url: "http://localhost:1234/v1"
+    model: "local-model"
+    timeout: 120
+
+  llamacpp:
+    base_url: "http://localhost:8080/v1"
+    model: "local-model"
+    timeout: 120
+
+  claude:
+    model: "claude-sonnet-4-20250514"
+    max_tokens: 4096
+    # Set ANTHROPIC_API_KEY env var
+
+github:
+  # Set GITHUB_TOKEN env var for higher rate limits & advisory access
+  api_base: "https://api.github.com"
+
+nvd:
+  # Set NVD_API_KEY env var for higher rate limits
+  api_base: "https://services.nvd.nist.gov/rest/json/cves/2.0"
+  NVD_API_KEY: "50cbdc3a-5ee3-40d0-89bb-b23ad9371946"
+  rate_limit_sleep: 6        # seconds between requests without API key
+
+osv:
+  api_base: "https://api.osv.dev/v1/query"
+
+report:
+  output_dir: "./reports"
+  include_raw_release_notes: false
+  max_release_note_chars: 8000
+
+webhook:
+  host: "0.0.0.0"
+  port: 5000
+  secret: ""                 # Set WEBHOOK_SECRET env var
